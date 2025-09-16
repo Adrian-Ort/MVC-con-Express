@@ -1,0 +1,21 @@
+<%
+// Variables: book (objeto o null), index (número)
+function render(body){ %>
+  <%- include('layout', { title: 'Detalle de Libro', body }) %>
+<% } %>
+
+<% if (book) { %>
+  <% render(`
+    <h2>Detalle de libro</h2>
+    <p><strong>Título:</strong> ${book.title}</p>
+    <p><strong>Autor:</strong> ${book.author}</p>
+    <p><strong>Índice:</strong> ${index}</p>
+    <p><a href="/bookList">← Volver a la lista</a></p>
+  `); %>
+<% } else { %>
+  <% render(`
+    <h2>Libro no encontrado</h2>
+    <p>El índice ${index} no existe.</p>
+    <p><a href="/bookList">← Volver a la lista</a></p>
+  `); %>
+<% } %>

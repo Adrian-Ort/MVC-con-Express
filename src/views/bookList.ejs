@@ -1,0 +1,17 @@
+<%
+// Variables: books (array)
+function render(body){ %>
+  <%- include('layout', { title: 'Lista de Libros', body }) %>
+<% } %>
+
+<% render(`
+  <h2>Lista de libros</h2>
+  <div>
+    ${books.map((b, i) => `
+      <div class="card">
+        <strong>${b.title}</strong> — ${b.author}
+        <div><a href="/bookList/${i}">Ver detalle (índice ${i})</a></div>
+      </div>
+    `).join('')}
+  </div>
+`); %>
